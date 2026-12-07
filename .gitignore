@@ -1,0 +1,13 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Env files (commit the .example versions only)
+.env
+.env.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
