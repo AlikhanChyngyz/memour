@@ -11,3 +11,10 @@
 .venv/
 __pycache__/
 *.pyc
+
+# Brainstorming skill mockups
+.superpowers/
+
+# personal reference images (photos, album art), not for the repo
+/album-covers/
+/pics/

@@ -12,7 +12,7 @@ The project is being built in small steps, starting with a design system.
 
 ## Tech stack
 
-- **Frontend:** Next.js
+- **Frontend:** Next.js, Tailwind CSS, shadcn/ui (Base UI). Fonts: Geist, and Unbounded for headings
 - **Backend API:** FastAPI (Python), chosen to leave room for media processing and ML features later
 - **Database:** Postgres, for metadata (boards, items, captions)
 - **Media storage:** object storage, not the database. Local filesystem or MinIO in development; S3-compatible storage when deployed
@@ -41,6 +41,7 @@ Requirements: Node.js, [uv](https://docs.astral.sh/uv/), and [OrbStack](https://
    cd backend
    cp .env.example .env   # first time only
    uv sync
+   uv run alembic upgrade head   # apply database migrations
    uv run fastapi dev app/main.py
    ```
 3. **Frontend** (http://localhost:3000)
@@ -51,9 +52,16 @@ Requirements: Node.js, [uv](https://docs.astral.sh/uv/), and [OrbStack](https://
    npm run dev
    ```
 
-The home page shows whether the API and database are reachable.
+The home page is the landing page. Sign up at `/register`, log in at `/login`. The API's health check is at http://localhost:8000/health. The browser reaches the API through `/api/*` on the frontend, which Next forwards to `API_URL`.
 
 Migrations: `cd backend && uv run alembic revision --autogenerate -m "message"`, then `uv run alembic upgrade head`.
+
+Backend tests run against a separate `memour_test` database. Create it once, then run the tests:
+
+```sh
+docker compose exec db createdb -U memour memour_test
+cd backend && uv run pytest
+```
 
 ## Docs
 
